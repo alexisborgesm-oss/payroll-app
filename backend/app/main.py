@@ -6,6 +6,7 @@ from io import BytesIO, StringIO
 from pathlib import Path
 import csv
 import hashlib
+import os
 import re
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response, status
