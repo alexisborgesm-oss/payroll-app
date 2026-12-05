@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap');
+
 :root {
   color-scheme: light;
   font-family: Inter, "Segoe UI", sans-serif;
@@ -1003,3 +1005,183 @@ td {
   .context-guidance { align-items: flex-start; flex-direction: column; }
 }
 
+
+
+/* Class Setup visual alignment */
+:root {
+  color-scheme: light;
+  font-family: 'Neue Haas Unica Pro', 'Neue Haas Unica', Inter, Arial, sans-serif;
+  color: #293630;
+  background: #fbfaf7;
+  --ink: #293630;
+  --navy: #293630;
+  --sage: #718876;
+  --sage-dark: #425d4a;
+  --teal: #718876;
+  --mint: #edf2ed;
+  --line: #eae9e3;
+  --muted: #858c85;
+  --white: #ffffff;
+  --serif: 'Butler Ultra Light', Butler, 'Bodoni Moda', Georgia, serif;
+}
+
+html, body { background: #fbfaf7; }
+body {
+  color: var(--ink);
+  font-family: 'Neue Haas Unica Pro', 'Neue Haas Unica', Inter, Arial, sans-serif;
+}
+h1, h2, h3, .welcome h2, .stat-card strong { font-family: var(--serif); color: var(--ink); }
+.topbar {
+  padding: 16px max(24px, calc((100% - 1180px) / 2));
+  color: var(--ink);
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.topbar h1 { font-size: 25px; font-weight: 500; letter-spacing: -.45px; }
+.eyebrow, .topbar .eyebrow {
+  color: #969c95;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.status {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--sage-dark);
+  background: #edf3ed;
+  font-size: 11px;
+}
+.status.online { color: #55755a; background: #edf3ed; }
+.status.offline { color: #a8544e; background: #f8eee8; }
+.app-navigation {
+  border-bottom: 1px solid var(--line);
+  background: rgba(255,255,255,.97);
+  box-shadow: none;
+  backdrop-filter: blur(10px);
+}
+.app-navigation-inner { padding: 8px 0; }
+.nav-tab {
+  padding: 8px 12px;
+  border-radius: 9px;
+  color: #737d75;
+  font-size: 11px;
+  font-weight: 500;
+}
+.nav-tab:hover { color: var(--sage-dark); background: #f6f7f3; }
+.nav-tab.active {
+  border-color: transparent;
+  color: #405c47;
+  background: #edf2ed;
+  font-weight: 600;
+}
+.container {
+  width: min(1180px, calc(100% - 3rem));
+  margin: 28px auto 40px;
+}
+.welcome, .stat-card, .panel {
+  border: 1px solid #edede7;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 2px 8px #343f3009;
+}
+.welcome { padding: 22px 24px; }
+.welcome h2 { font-size: 25px; font-weight: 500; letter-spacing: -.4px; }
+.welcome p { color: #92988f; }
+.stats { gap: 14px; }
+.stat-card { padding: 16px 17px; color: var(--ink); }
+.stat-card strong { font-weight: 500; }
+.panel { color: var(--ink); }
+.panel-heading h2 { font-weight: 500; }
+button, input, select, textarea { font-family: inherit; }
+input, select, textarea,
+.directory-filters input, .directory-filters select,
+.form-grid input, .form-grid select, .form-grid textarea,
+.filter-control select, .period-status, .pending-rule-select,
+.quick-capture-input {
+  border-color: var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background-color: #fff;
+}
+input:focus, select:focus, textarea:focus,
+.directory-filters input:focus, .directory-filters select:focus,
+.form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus,
+.filter-control select:focus, .quick-capture-input:focus {
+  border-color: #9bad99;
+  outline: 3px solid rgb(113 136 118 / 14%);
+}
+.form-grid label, .directory-filters label { color: #667166; }
+.form-actions button, .quick-capture-footer button,
+.pending-toolbar button, .pending-actions button {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #fff;
+  background: #536d58;
+  font-weight: 600;
+}
+.form-actions button:hover, .quick-capture-footer button:hover,
+.pending-toolbar button:hover, .pending-actions button:hover { background: #435c48; }
+.pending-toolbar .secondary-action, .pending-actions .secondary-action {
+  border-color: var(--line);
+  color: #5c725e;
+  background: #fff;
+}
+.table-action {
+  border-color: #e4e7df;
+  border-radius: 8px;
+  color: #5c725e;
+  background: #fff;
+  font-weight: 600;
+}
+.table-action:hover { border-color: #9bad99; background: #f6f7f3; }
+table { border-color: var(--line); }
+th {
+  color: #949b93;
+  background: #fbfbf9;
+  font-size: 9px;
+  letter-spacing: .7px;
+}
+td { border-bottom-color: #f1f1ed; color: #727b73; font-size: 11px; }
+.badge { color: #668068; background: #eef3ed; }
+.badge.inactive { color: #a8544e; background: #f8eee8; }
+.modal-backdrop { background: rgb(41 54 48 / 42%); }
+.modal-card, .rule-dialog {
+  border-color: var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 20px 70px rgb(41 54 48 / 18%);
+}
+.rule-dialog::backdrop { background: rgb(41 54 48 / 42%); }
+.quick-capture-guide, #rule-batch-preview:not(:empty),
+.report-import-result { color: #526b56; background: #eff2e9; }
+.report-import-box { border-color: #dfe5d9; background: #fbfcf9; }
+.context-guidance {
+  border-color: #dfe5d9;
+  color: #526b56;
+  background: #eff2e9;
+}
+.context-guidance button, .report-import-actions button {
+  border-color: #e4e7df;
+  color: #5c725e;
+  background: #fff;
+}
+.context-guidance button:hover, .report-import-actions button:hover { background: #f6f7f3; }
+.warning-success { border-color: #d5e5d5; color: #55755a; background: #edf3ed; }
+.warning-item { border-color: #eadfc8; color: #826f57; background: #f6f1e5; }
+.pending-report-table-wrapper { scrollbar-color: #9bad99 #f1f2ee; }
+.pending-report-table-wrapper::-webkit-scrollbar-track { background: #f1f2ee; }
+.pending-report-table-wrapper::-webkit-scrollbar-thumb { background: #9bad99; border-color: #f1f2ee; }
+.pending-report-table th, .recent-entries-table thead th,
+.quick-capture-table th, .quick-capture-table th.quick-employee,
+.quick-capture-table th.quick-rule { background: #fbfbf9; }
+.compensation-rules-table th:last-child { background: #fbfbf9; }
+.compensation-rules-table th:last-child, .compensation-rules-table td:last-child {
+  box-shadow: -8px 0 12px rgb(41 54 48 / 5%);
+}
+@media (max-width: 650px) {
+  .topbar { gap: 12px; padding: 14px 16px; }
+  .container { width: calc(100% - 2rem); margin: 20px auto 30px; }
+}
