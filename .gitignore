@@ -1,0 +1,9 @@
+.venv/
+.integration-backup-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+backend/payroll.db
+.env
+.vscode/
+.idea/
