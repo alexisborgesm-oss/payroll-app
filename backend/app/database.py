@@ -1,18 +1,47 @@
 from pathlib import Path
 import os
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, event
+from sqlalchemy.engine import make_url
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 
-DATABASE_PATH = Path(os.environ.get("PAYROLL_DATABASE_PATH", str(Path(__file__).resolve().parents[1] / "payroll.db"))).expanduser()
-DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
-DATABASE_URL = f"sqlite:///{DATABASE_PATH.as_posix()}"
+PAYROLL_SCHEMA = "payroll"
+configured_database_url = os.environ.get("DATABASE_URL", "").strip()
 
-engine = create_engine(
-    DATABASE_URL,
-    connect_args={"check_same_thread": False},
-)
+if configured_database_url:
+    database_url = make_url(configured_database_url)
+    if database_url.get_backend_name() == "postgresql" and database_url.get_driver_name() != "psycopg":
+        database_url = database_url.set(drivername="postgresql+psycopg")
+    if database_url.get_backend_name() == "postgresql":
+        engine = create_engine(
+            database_url,
+            pool_pre_ping=True,
+        )
+
+        @event.listens_for(engine, "connect")
+        def prepare_payroll_schema(dbapi_connection, _connection_record):
+            cursor = dbapi_connection.cursor()
+            cursor.execute("SELECT 1 FROM pg_namespace WHERE nspname = %s", ("payroll",))
+            if cursor.fetchone() is None:
+                raise RuntimeError("Payroll schema is missing. Run sql/001_payroll_schema.sql in Supabase first.")
+            cursor.execute("SET search_path TO payroll, public")
+            cursor.close()
+    else:
+        engine = create_engine(database_url, pool_pre_ping=True)
+else:
+    DATABASE_PATH = Path(
+        os.environ.get(
+            "PAYROLL_DATABASE_PATH",
+            str(Path(__file__).resolve().parents[1] / "payroll.db"),
+        )
+    ).expanduser()
+    DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    database_url = f"sqlite:///{DATABASE_PATH.as_posix()}"
+    engine = create_engine(
+        database_url,
+        connect_args={"check_same_thread": False},
+    )
 
 SessionLocal = sessionmaker(
     bind=engine,
@@ -31,3 +60,6 @@ def get_db():
         yield database
     finally:
         database.close()
+
+
+

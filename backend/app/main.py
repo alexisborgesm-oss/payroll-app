@@ -12,6 +12,8 @@ from fastapi import Depends, FastAPI, HTTPException, Request, Response, status
 from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, inspect, select, text
+from sqlalchemy.dialects.postgresql import insert as postgres_insert
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from pypdf import PdfReader
@@ -111,15 +113,21 @@ def seed_earnings_codes():
         ("P09", "PA Service Charge", "shared_commission,fixed_amount"),
     ]
     with engine.begin() as connection:
+        insert_for_dialect = (
+            postgres_insert if engine.dialect.name == "postgresql" else sqlite_insert
+        )
+        earnings_codes = models.EarningsCode.__table__
         for code, description, methods in defaults:
-            connection.execute(
-                text(
-                    "INSERT OR IGNORE INTO earnings_codes "
-                    "(code, description, allowed_pay_methods, active) "
-                    "VALUES (:code, :description, :methods, 1)"
-                ),
-                {"code": code, "description": description, "methods": methods},
+            statement = insert_for_dialect(earnings_codes).values(
+                code=code,
+                description=description,
+                allowed_pay_methods=methods,
+                active=True,
             )
+            statement = statement.on_conflict_do_nothing(
+                index_elements=[earnings_codes.c.code]
+            )
+            connection.execute(statement)
 
 
 seed_earnings_codes()
@@ -2594,3 +2602,4 @@ async def payroll_super_admin_gate(request: Request, call_next):
     elif not (is_public_shell_config or is_health_check):
         response.headers["Cache-Control"] = "no-store"
     return response
+
