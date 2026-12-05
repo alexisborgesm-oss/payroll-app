@@ -6,6 +6,7 @@ from io import BytesIO, StringIO
 from pathlib import Path
 import csv
 import hashlib
+import logging
 import os
 import re
 
@@ -2583,7 +2584,14 @@ async def payroll_super_admin_gate(request: Request, call_next):
                 content={"detail": "Your Payroll session is invalid or has expired. Sign in again."},
                 headers={"Cache-Control": "no-store"},
             )
-        except Exception:
+        except Exception as error:
+            cause = error.__cause__
+            logging.getLogger(__name__).error(
+                "Payroll Supabase role verification failed (error=%s, cause=%s, http_status=%s)",
+                type(error).__name__,
+                type(cause).__name__ if cause else "none",
+                getattr(cause, "code", None),
+            )
             return JSONResponse(
                 status_code=503,
                 content={"detail": "Payroll could not verify your access. Please try again shortly."},
