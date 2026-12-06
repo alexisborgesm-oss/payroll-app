@@ -23,6 +23,7 @@ from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from pypdf import PdfReader
+from starlette.concurrency import run_in_threadpool
 
 from . import models, schemas
 from .database import Base, engine, get_db
