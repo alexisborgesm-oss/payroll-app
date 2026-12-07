@@ -21,12 +21,20 @@ if configured_database_url:
 
         @event.listens_for(engine, "connect")
         def prepare_payroll_schema(dbapi_connection, _connection_record):
+            # Persist the path on the PostgreSQL session. Running SET inside
+            # psycopg's default transaction can be undone when SQLAlchemy rolls
+            # that transaction back while returning the connection to its pool.
+            previous_autocommit = dbapi_connection.autocommit
+            dbapi_connection.autocommit = True
             cursor = dbapi_connection.cursor()
-            cursor.execute("SELECT 1 FROM pg_namespace WHERE nspname = %s", ("payroll",))
-            if cursor.fetchone() is None:
-                raise RuntimeError("Payroll schema is missing. Run sql/001_payroll_schema.sql in Supabase first.")
-            cursor.execute("SET search_path TO payroll, public")
-            cursor.close()
+            try:
+                cursor.execute("SELECT 1 FROM pg_namespace WHERE nspname = %s", ("payroll",))
+                if cursor.fetchone() is None:
+                    raise RuntimeError("Payroll schema is missing. Run sql/001_payroll_schema.sql in Supabase first.")
+                cursor.execute("SET SESSION search_path TO payroll, public")
+            finally:
+                cursor.close()
+                dbapi_connection.autocommit = previous_autocommit
     else:
         engine = create_engine(database_url, pool_pre_ping=True)
 else:
